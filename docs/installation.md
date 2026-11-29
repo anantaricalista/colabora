@@ -74,7 +74,7 @@ Setelah instalasi, pastikan `CI_ENV=production`, `COLABORA_ENCRYPTION_KEY` terse
 
 ## Pengaturan dan absensi
 
-Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi bukti tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai.
+Administrator dapat mengisi profil perusahaan dan mengunggah logo PNG/JPEG maksimal 1 MB; versi sebelumnya tetap disimpan sebagai BLOB. Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi data tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai. Setelah memperbarui aplikasi, jalankan `php index.php migrate latest` sebelum membuka pengaturan.
 
 ## Catatan integrasi
 

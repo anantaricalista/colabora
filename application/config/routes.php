@@ -73,5 +73,7 @@ $route['attendance/(:num)/correct'] = 'attendance/correct/$1';
 $route['attendance/(:num)/audit'] = 'attendance/audit/$1';
 $route['attendance/(:num)/evidence/(:any)'] = 'attendance/evidence/$1/$2';
 $route['settings'] = 'settings/index';
+$route['settings/profile'] = 'settings/profile';
+$route['settings/logo'] = 'settings/logo';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
