@@ -53,7 +53,35 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'production');
+	$local_environment_file = __DIR__.'/application/config/local_env.php';
+	if (is_file($local_environment_file))
+	{
+		define('COLABORA_LOCAL_BOOTSTRAP', TRUE);
+		$local_environment = require $local_environment_file;
+		if ( ! is_array($local_environment))
+		{
+			http_response_code(500);
+			exit('Local environment configuration is invalid.');
+		}
+
+		foreach ($local_environment as $name => $value)
+		{
+			if ( ! is_string($name) || ! preg_match('/^(CI_ENV|COLABORA_[A-Z0-9_]+)$/D', $name) || ! is_string($value))
+			{
+				http_response_code(500);
+				exit('Local environment configuration is invalid.');
+			}
+			if (getenv($name) === FALSE && ! isset($_SERVER[$name]))
+			{
+				putenv($name.'='.$value);
+				$_SERVER[$name] = $value;
+			}
+		}
+		unset($local_environment, $name, $value);
+	}
+	unset($local_environment_file);
+
+	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : (getenv('CI_ENV') ?: 'production'));
 
 /*
  *---------------------------------------------------------------

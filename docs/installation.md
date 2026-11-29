@@ -27,6 +27,16 @@ Atur environment variable di konfigurasi PHP-FPM/container atau mekanisme rahasi
 | `COLABORA_DB_PASSWORD` | Kata sandi basis data. |
 | `COLABORA_ENCRYPTION_KEY` | Kunci acak minimal 32 karakter yang hanya tersedia di server; wajib untuk mengenkripsi bukti foto absensi dan rahasia integrasi. Simpan terpisah dari backup database; kehilangan kunci membuat bukti tidak dapat dipulihkan. |
 
+Untuk pengujian lokal, salin `application/config/local_env.example.php` menjadi
+`application/config/local_env.php`, lalu isi URL, database, dan kunci enkripsi
+sesuai lingkungan Anda. File lokal tersebut diabaikan Git dan dibaca untuk CLI
+serta web; environment variable yang sudah ditetapkan server diprioritaskan.
+Konfigurasi contoh memakai mode `development` dan hanya untuk lokal. Jangan
+gunakan file ini pada server produksi; pastikan direktori `application` tidak
+dapat diakses langsung melalui web server. Buat kunci acak dengan
+`php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`, lalu simpan kunci tersebut
+secara aman dan jangan membagikannya.
+
 Buat basis data dan akun database dengan charset `utf8mb4`. Pastikan direktori `application/cache` dan `application/logs` hanya dapat ditulis oleh akun aplikasi.
 
 ## Migrasi dan akun administrator awal
