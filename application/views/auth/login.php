@@ -5,6 +5,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Masuk | Co-Labora</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="<?php echo html_escape(base_url('assets/img/favicon-32.png')); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo html_escape(base_url('assets/img/apple-touch-icon.png')); ?>">
 	<link rel="stylesheet" href="<?php echo html_escape(base_url('assets/adminlte/css/adminlte.min.css')); ?>">
 	<link rel="stylesheet" href="<?php echo html_escape(base_url('assets/css/colabora.css')); ?>">
 </head>
@@ -12,7 +14,7 @@
 <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
 	<section class="card cl-login-card w-100">
 		<div class="card-body p-4 p-md-5">
-			<div class="cl-login-brand"><span class="cl-brand-mark" aria-hidden="true">C</span><span>Co-Labora<small>Ruang kerja perusahaan</small></span></div>
+			<div class="cl-login-brand"><span class="cl-brand-mark"><img src="<?php echo html_escape(base_url('assets/img/cobalance-logo.png')); ?>" alt=""></span><span>Co-Labora<small>Ruang kerja perusahaan</small></span></div>
 			<h1 class="h4 mb-2">Selamat datang</h1>
 			<p class="text-secondary mb-4">Masuk untuk mengelola pekerjaan Anda.</p>
 			<?php if ($error !== ''): ?>

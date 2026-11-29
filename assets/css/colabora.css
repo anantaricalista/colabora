@@ -42,11 +42,11 @@
 	width: 40px;
 	height: 40px;
 	place-items: center;
+	padding: 6px;
 	border-radius: 11px;
-	background: #e8f5f4;
-	color: #247880;
-	font-weight: 700;
+	background: #fff;
 }
+.cl-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .cl-navigation { padding: 18px 12px; }
 .cl-navigation-label { margin: 0 12px 10px; color: #b7c8d4; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
@@ -72,6 +72,7 @@
 	font-size: 12px;
 	font-weight: 700;
 }
+.cl-nav-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .cl-page {
 	display: flex;

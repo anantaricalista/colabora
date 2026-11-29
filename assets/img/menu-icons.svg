@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+	<symbol id="dashboard" viewBox="0 0 24 24">
+		<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>
+	</symbol>
+	<symbol id="projects" viewBox="0 0 24 24">
+		<path d="M3 6h7l2 2h9v11H3z"/>
+		<path d="M3 8V5h7l2 2"/>
+	</symbol>
+	<symbol id="employees" viewBox="0 0 24 24">
+		<circle cx="9" cy="8" r="3"/>
+		<path d="M3.5 20v-2a5.5 5.5 0 0 1 11 0v2zM16 5.5a3 3 0 0 1 0 5.8M17 13a5 5 0 0 1 3.5 4.8V20h-3"/>
+	</symbol>
+	<symbol id="attendance" viewBox="0 0 24 24">
+		<circle cx="12" cy="12" r="9"/>
+		<path d="M12 7v5l3.5 2"/>
+	</symbol>
+	<symbol id="users" viewBox="0 0 24 24">
+		<circle cx="12" cy="8" r="3.5"/>
+		<path d="M5 20v-1a7 7 0 0 1 14 0v1z"/>
+	</symbol>
+	<symbol id="settings" viewBox="0 0 24 24">
+		<path d="M10 3h4l.5 2.2a7 7 0 0 1 1.6.7l1.9-1.2 2.8 2.8-1.2 1.9c.3.5.5 1 .7 1.6L22 11v4l-2.2.5a7 7 0 0 1-.7 1.6l1.2 1.9-2.8 2.8-1.9-1.2a7 7 0 0 1-1.6.7L13 23h-4l-.5-2.2a7 7 0 0 1-1.6-.7L5 21.3l-2.8-2.8 1.2-1.9a7 7 0 0 1-.7-1.6L1 14v-4l2.2-.5a7 7 0 0 1 .7-1.6L2.7 6l2.8-2.8 1.9 1.2a7 7 0 0 1 1.6-.7z" transform="translate(1 0) scale(.92)"/>
+		<circle cx="12" cy="12" r="3"/>
+	</symbol>
+</svg>
