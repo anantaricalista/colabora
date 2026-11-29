@@ -6,13 +6,15 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Masuk | Co-Labora</title>
 	<link rel="stylesheet" href="<?php echo html_escape(base_url('assets/adminlte/css/adminlte.min.css')); ?>">
+	<link rel="stylesheet" href="<?php echo html_escape(base_url('assets/css/colabora.css')); ?>">
 </head>
-<body class="bg-body-secondary">
+<body class="cl-login">
 <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
-	<section class="card shadow-sm w-100" style="max-width: 28rem">
+	<section class="card cl-login-card w-100">
 		<div class="card-body p-4 p-md-5">
-			<h1 class="h3 mb-1">Co-Labora</h1>
-			<p class="text-secondary mb-4">Employee &amp; Project Management</p>
+			<div class="cl-login-brand"><span class="cl-brand-mark" aria-hidden="true">C</span><span>Co-Labora<small>Ruang kerja perusahaan</small></span></div>
+			<h1 class="h4 mb-2">Selamat datang</h1>
+			<p class="text-secondary mb-4">Masuk untuk mengelola pekerjaan Anda.</p>
 			<?php if ($error !== ''): ?>
 				<div class="alert alert-danger" role="alert"><?php echo html_escape($error); ?></div>
 			<?php endif; ?>

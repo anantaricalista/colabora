@@ -19,15 +19,26 @@ foreach ($user_roles as $role)
 ?>
 <section class="card shadow-sm">
 	<div class="card-body p-4">
+		<p class="cl-eyebrow">RUANG KERJA CO-LABORA</p>
 		<h1 class="h4">Selamat datang, <?php echo html_escape($user_name); ?></h1>
 		<p class="text-secondary mb-0">Peran: <?php echo html_escape(implode(', ', $display_roles)); ?></p>
 	</div>
 </section>
 <section class="mt-4">
-	<h2 class="h5">Co-Labora</h2>
-	<p class="text-secondary">Kelola proyek dan tugas sesuai peran Anda. Modul karyawan, penggajian, dan integrasi akan ditambahkan bertahap setelah aturan kerjanya disepakati.</p>
+	<h2 class="h5 mb-3">Akses cepat</h2>
+	<div class="cl-shortcuts">
 	<?php if (in_array('company_admin', $user_roles, TRUE) || in_array('employee', $user_roles, TRUE)): ?>
-		<a class="btn btn-primary" href="<?php echo html_escape(site_url('projects')); ?>">Lihat proyek</a>
+		<a class="cl-shortcut" href="<?php echo html_escape(site_url('projects')); ?>"><strong>Proyek</strong><span>Lihat proyek dan tugas</span></a>
 	<?php endif; ?>
+	<?php if (in_array('hr_payroll', $user_roles, TRUE)): ?>
+		<a class="cl-shortcut" href="<?php echo html_escape(site_url('employees')); ?>"><strong>Karyawan</strong><span>Kelola profil karyawan</span></a>
+	<?php endif; ?>
+	<?php if (in_array('employee', $user_roles, TRUE) || in_array('hr_payroll', $user_roles, TRUE)): ?>
+		<a class="cl-shortcut" href="<?php echo html_escape(site_url('attendance')); ?>"><strong>Absensi</strong><span>Lihat dan catat absensi</span></a>
+	<?php endif; ?>
+	<?php if (in_array('company_admin', $user_roles, TRUE)): ?>
+		<a class="cl-shortcut" href="<?php echo html_escape(site_url('users')); ?>"><strong>Pengguna</strong><span>Kelola akun dan peran</span></a>
+	<?php endif; ?>
+	</div>
 </section>
 <?php $this->load->view('layouts/footer'); ?>
