@@ -13,6 +13,15 @@ Fondasi awal menyediakan autentikasi, pengelolaan akun, proyek/tugas, dan peran 
 - HTTPS di lingkungan produksi.
 - Web server yang mengarahkan permintaan aplikasi ke `index.php`.
 
+URL aplikasi tidak menyertakan `index.php`. Pada Apache, aktifkan
+`mod_rewrite` dan izinkan aturan `.htaccess` pada direktori aplikasi
+(`AllowOverride All`), lalu restart Apache. Aturan root yang tersedia
+mengarahkan URL yang bukan file atau direktori ke `index.php`; file statis
+tetap dilayani langsung. Untuk Nginx atau web server lain, konfigurasikan
+front controller yang setara dan larang akses langsung ke direktori
+`application` dan `system`. Tanpa konfigurasi rewrite tersebut, URL aplikasi
+akan menghasilkan 404.
+
 ## Konfigurasi
 
 Atur environment variable di konfigurasi PHP-FPM/container atau mekanisme rahasia deployment; jangan simpan nilainya di repository:
