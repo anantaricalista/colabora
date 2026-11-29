@@ -55,7 +55,7 @@ Setelah instalasi, pastikan `CI_ENV=production`, `COLABORA_ENCRYPTION_KEY` terse
 
 ## Pengaturan dan absensi
 
-Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi bukti tersebut; backup khusus absensi dan optimasinya ditunda sampai uji fungsional lokal, bukan berarti backup standar boleh diabaikan.
+Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi bukti tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai.
 
 ## Catatan integrasi
 
