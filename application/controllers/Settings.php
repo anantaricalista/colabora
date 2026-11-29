@@ -135,7 +135,7 @@ class Settings extends MY_Controller {
 			show_404();
 		}
 		$logo = $this->Company_settings_model->logo($profile->logo_id);
-		if ( ! $logo || ! in_array($logo->mime_type, array('image/png', 'image/jpeg'), TRUE))
+		if ( ! $logo || (int) $logo->is_encrypted !== 0 || ! in_array($logo->mime_type, array('image/png', 'image/jpeg'), TRUE))
 		{
 			log_message('error', 'Logo profil perusahaan tidak tersedia atau tidak valid.');
 			show_error('Logo perusahaan tidak dapat ditampilkan.', 500);
@@ -144,6 +144,6 @@ class Settings extends MY_Controller {
 			->set_content_type($logo->mime_type)
 			->set_header('Cache-Control: no-store, private, max-age=0')
 			->set_header('X-Content-Type-Options: nosniff')
-			->set_output($logo->image_blob);
+			->set_output($logo->file_blob);
 	}
 }

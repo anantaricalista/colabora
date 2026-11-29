@@ -340,7 +340,7 @@ class Attendance extends MY_Controller {
 			show_404();
 		}
 
-		$field = $punch === 'check-in' ? 'check_in_photo_blob' : 'check_out_photo_blob';
+		$field = $punch === 'check-in' ? 'check_in_photo_media_id' : 'check_out_photo_media_id';
 		$ciphertext = $this->Attendance_model->encrypted_evidence((int) $record_id, $field);
 		if ($ciphertext === FALSE || strlen(config_item('encryption_key')) < 32)
 		{

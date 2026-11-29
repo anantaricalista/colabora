@@ -43,6 +43,13 @@ class Attendance_model extends CI_Model {
 	{
 		$now = $data['now'];
 		$this->db->trans_begin();
+		$this->load->model('Media_model');
+		$photo_id = $this->Media_model->create($data['photo_blob'], 'image/jpeg', TRUE, $data['user_id'], $now);
+		if ($photo_id === FALSE)
+		{
+			$this->db->trans_rollback();
+			return FALSE;
+		}
 
 		if ($data['action'] === 'check_in')
 		{
@@ -54,7 +61,7 @@ class Attendance_model extends CI_Model {
 				'check_in_source' => 'self',
 				'check_in_reason' => NULL,
 				'check_in_consent_at' => $now,
-				'check_in_photo_blob' => $data['photo_blob'],
+				'check_in_photo_media_id' => $photo_id,
 				'check_in_location_blob' => $data['location_blob'],
 				'created_at' => $now,
 				'updated_at' => $now,
@@ -101,7 +108,7 @@ class Attendance_model extends CI_Model {
 					'check_out_source' => 'self',
 					'check_out_reason' => NULL,
 					'check_out_consent_at' => $now,
-					'check_out_photo_blob' => $data['photo_blob'],
+					'check_out_photo_media_id' => $photo_id,
 					'check_out_location_blob' => $data['location_blob'],
 					'updated_at' => $now,
 				));
@@ -271,19 +278,30 @@ class Attendance_model extends CI_Model {
 
 	public function encrypted_evidence($record_id, $field)
 	{
-		$allowed_fields = array('check_in_photo_blob', 'check_out_photo_blob');
+		$allowed_fields = array('check_in_photo_media_id', 'check_out_photo_media_id');
 		if ( ! in_array($field, $allowed_fields, TRUE))
 		{
 			return FALSE;
 		}
 
 		$row = $this->db
-			->select($field)
-			->where('id', $record_id)
-			->get('attendance_records')
+			->select('media.file_blob, media.mime_type, media.is_encrypted')
+			->from('attendance_records')
+			->join('media', 'media.id = attendance_records.'.$field)
+			->where('attendance_records.id', $record_id)
+			->get()
 			->row();
 
-		return ($row && $row->$field !== NULL) ? $row->$field : FALSE;
+		if ( ! $row)
+		{
+			return FALSE;
+		}
+		if ($row->mime_type !== 'image/jpeg' || (int) $row->is_encrypted !== 1)
+		{
+			log_message('error', 'Metadata bukti absensi tidak valid untuk catatan ID '.(int) $record_id.'.');
+			show_error('Bukti absensi tidak dapat ditampilkan.', 500);
+		}
+		return $row->file_blob;
 	}
 
 	public function decrypt_location($encrypted_location, $record_id)

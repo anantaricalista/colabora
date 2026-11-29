@@ -51,19 +51,23 @@ Buat basis data dan akun database dengan charset `utf8mb4`. Pastikan direktori `
 ## Pembaruan database manual
 
 Pembaruan database mulai sekarang disediakan sebagai file SQL di
-`application/database/sql/`, bukan migrasi PHP. File pertama hanya menambahkan
-tabel profil dan logo perusahaan ke database Co-Labora yang **sudah memiliki
-skema dasar**. Skema dasar tidak disertakan dalam repository; database kosong
-memerlukan backup skema dasar yang sudah ada sebelum file pembaruan diterapkan.
+`application/database/sql/`, bukan migrasi PHP. File pertama menambahkan tabel
+media terpusat dan profil perusahaan serta referensi foto absensi pada database
+Co-Labora yang **sudah memiliki skema dasar**. Skema dasar tidak disertakan dalam
+repository; database kosong memerlukan backup skema dasar yang sudah ada sebelum
+file pembaruan diterapkan.
 
 Pada XAMPP, buka phpMyAdmin, pilih database Co-Labora, pilih **Import**, lalu
 pilih `application/database/sql/20261127130000_company_profiles.sql` dan
-jalankan. Backup database terlebih dahulu. Jalankan file satu kali dan catat
-file yang berhasil diterapkan; aplikasi tidak mencatatnya secara otomatis.
+jalankan. Backup database dan hentikan akses aplikasi terlebih dahulu. Jalankan
+file satu kali dan catat file yang berhasil diterapkan; aplikasi tidak
+mencatatnya secara otomatis. Foto absensi lama disalin dalam keadaan terenkripsi
+ke tabel media dan kolom lama tetap dipertahankan. Kunci enkripsi harus tetap sama.
 Jika terjadi kesalahan, periksa pesan dan tabel yang sudah terbentuk sebelum
-mencoba kembali: perintah DDL MySQL dapat tersimpan sebagian. Jangan gunakan
-file ini jika kedua tabel tersebut sudah ada. Tabel `migrations` lama tidak
-perlu diubah atau dihapus.
+mencoba kembali: perintah DDL MySQL dapat tersimpan sebagian. File ini ditujukan
+untuk database yang belum menjalankan versi sebelumnya dari file tersebut dan
+belum memiliki tabel `media` maupun `company_profiles`. Tabel `migrations` lama
+tidak perlu diubah atau dihapus.
 
 Untuk pembaruan berikutnya, terapkan hanya file SQL baru yang belum dijalankan,
 sesuai urutan nama file. Pastikan direktori `application` tetap tidak dapat
@@ -89,7 +93,7 @@ Setelah instalasi, pastikan `CI_ENV=production`, `COLABORA_ENCRYPTION_KEY` terse
 
 ## Pengaturan dan absensi
 
-Administrator dapat mengisi profil perusahaan dan mengunggah logo PNG/JPEG maksimal 1 MB; versi sebelumnya tetap disimpan sebagai BLOB. Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi data tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai. Terapkan SQL profil perusahaan sebelum membuka pengaturan.
+Administrator dapat mengisi profil perusahaan dan mengunggah logo PNG/JPEG maksimal 1 MB; versi sebelumnya tetap disimpan sebagai BLOB di tabel media. Foto absensi juga disimpan pada tabel media dalam keadaan terenkripsi; koordinat terenkripsi tetap berada dalam catatan absensi. Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Backup database standar tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai. Terapkan SQL sebelum menggunakan pengaturan atau absensi.
 
 ## Catatan integrasi
 

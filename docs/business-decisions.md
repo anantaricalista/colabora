@@ -9,9 +9,10 @@ Dokumen ini mencatat keputusan yang sudah disepakati. Hal-hal yang belum diputus
 - Integrasi Co-Balance bersifat opsional per perusahaan. Endpoint selain pemeriksaan koneksi belum tersedia dan tidak dipanggil oleh aplikasi.
 - Administrator perusahaan mengelola akun dan pengaturan integrasi; akses payroll tidak otomatis diberikan kepada administrator.
 - Administrator mengelola profil perusahaan (nama, alamat, telepon, email, dan logo) serta konfigurasi perusahaan tanpa otomatis memperoleh akses data sensitif karyawan, absensi, atau penggajian.
-- Riwayat profil dan logo perusahaan tetap disimpan; logo perusahaan disimpan sebagai BLOB di database.
+- Riwayat profil dan logo perusahaan tetap disimpan; logo perusahaan disimpan sebagai BLOB di tabel media.
 - Satu akun dapat memegang beberapa peran: Administrator Perusahaan, HRD/Payroll, Finance, dan Karyawan.
 - Data dan file tetap disimpan tanpa fitur penghapusan. Semua file pada fitur aplikasi disimpan sebagai BLOB di basis data.
+- Media lampiran berbagai modul disimpan terpusat di tabel `media`; akses tetap dibatasi oleh hak akses modul dan pemilik data.
 - Fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai; prosedur backup database saat ini tetap diperlukan.
 
 ## Proyek dan tugas

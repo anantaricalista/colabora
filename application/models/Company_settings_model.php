@@ -66,18 +66,14 @@ class Company_settings_model extends CI_Model {
 		$now = date('Y-m-d H:i:s');
 		if ($logo !== NULL)
 		{
-			if ( ! $this->db->insert('company_logos', array(
-				'image_blob' => $logo['data'],
-				'mime_type' => $logo['mime_type'],
-				'created_by' => $user_id,
-				'created_at' => $now,
-			)))
+			$this->load->model('Media_model');
+			$logo_id = $this->Media_model->create($logo['data'], $logo['mime_type'], FALSE, $user_id, $now);
+			if ($logo_id === FALSE)
 			{
 				$this->db->trans_rollback();
 				log_message('error', 'Logo perusahaan tidak dapat disimpan.');
 				return FALSE;
 			}
-			$logo_id = $this->db->insert_id();
 		}
 
 		$saved = $this->db->insert('company_profiles', array(
@@ -100,7 +96,8 @@ class Company_settings_model extends CI_Model {
 
 	public function logo($id)
 	{
-		return $this->db->select('image_blob, mime_type')->where('id', $id)->get('company_logos')->row();
+		$this->load->model('Media_model');
+		return $this->Media_model->find($id);
 	}
 
 	public function update_timezone($code, $user_id)
