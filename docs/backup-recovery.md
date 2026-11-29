@@ -13,14 +13,14 @@ umask 077
 mysqldump --single-transaction --routines --triggers "$COLABORA_DB_NAME" > colabora-backup.sql
 ```
 
-Enkripsi file backup sesuai pengelolaan kunci organisasi sebelum menyalinnya ke penyimpanan terpisah. Catat waktu backup, versi aplikasi, versi migrasi, dan lokasi kunci enkripsi secara terpisah dari file backup.
+Enkripsi file backup sesuai pengelolaan kunci organisasi sebelum menyalinnya ke penyimpanan terpisah. Catat waktu backup, versi aplikasi, daftar file SQL pembaruan yang sudah diterapkan, dan lokasi kunci enkripsi secara terpisah dari file backup.
 
 ## Pemulihan
 
 1. Siapkan host dan basis data terisolasi, dengan charset `utf8mb4`; jangan menimpa produksi saat uji pemulihan.
 2. Dekripsi salinan backup ke lokasi sementara dengan akses terbatas, lalu pulihkan menggunakan akun database yang berwenang.
 3. Pulihkan kunci konfigurasi aplikasi dari secret store yang disetujui. Tanpa kunci yang cocok, rahasia terenkripsi pada implementasi integrasi mendatang tidak dapat dipulihkan.
-4. Jalankan aplikasi pada lingkungan terisolasi; periksa versi migrasi, jumlah akun, akses login, dan integritas data sebelum mengalihkan layanan.
+4. Jalankan aplikasi pada lingkungan terisolasi; periksa pembaruan SQL yang diterapkan, jumlah akun, akses login, dan integritas data sebelum mengalihkan layanan.
 5. Catat hasil uji pemulihan dan hapus salinan sementara secara aman.
 
 Skema dan data Co-Labora saat ini masih pada fondasi awal; jadwalkan dan uji backup/pemulihan ulang ketika tabel bisnis dan integrasi ditambahkan.

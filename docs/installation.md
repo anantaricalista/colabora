@@ -48,13 +48,28 @@ secara aman dan jangan membagikannya.
 
 Buat basis data dan akun database dengan charset `utf8mb4`. Pastikan direktori `application/cache` dan `application/logs` hanya dapat ditulis oleh akun aplikasi.
 
-## Migrasi dan akun administrator awal
+## Pembaruan database manual
 
-Jalankan migrasi dari CLI, bukan melalui URL web:
+Pembaruan database mulai sekarang disediakan sebagai file SQL di
+`application/database/sql/`, bukan migrasi PHP. File pertama hanya menambahkan
+tabel profil dan logo perusahaan ke database Co-Labora yang **sudah memiliki
+skema dasar**. Skema dasar tidak disertakan dalam repository; database kosong
+memerlukan backup skema dasar yang sudah ada sebelum file pembaruan diterapkan.
 
-```sh
-php index.php migrate latest
-```
+Pada XAMPP, buka phpMyAdmin, pilih database Co-Labora, pilih **Import**, lalu
+pilih `application/database/sql/20261127130000_company_profiles.sql` dan
+jalankan. Backup database terlebih dahulu. Jalankan file satu kali dan catat
+file yang berhasil diterapkan; aplikasi tidak mencatatnya secara otomatis.
+Jika terjadi kesalahan, periksa pesan dan tabel yang sudah terbentuk sebelum
+mencoba kembali: perintah DDL MySQL dapat tersimpan sebagian. Jangan gunakan
+file ini jika kedua tabel tersebut sudah ada. Tabel `migrations` lama tidak
+perlu diubah atau dihapus.
+
+Untuk pembaruan berikutnya, terapkan hanya file SQL baru yang belum dijalankan,
+sesuai urutan nama file. Pastikan direktori `application` tetap tidak dapat
+diakses langsung melalui web server.
+
+## Akun administrator awal
 
 Masukkan data administrator melalui prompt shell, lalu jalankan perintah setup. Dengan cara ini kata sandi tidak menjadi bagian dari argumen perintah atau riwayat shell:
 
@@ -70,11 +85,11 @@ unset COLABORA_ADMIN_NAME COLABORA_ADMIN_EMAIL COLABORA_ADMIN_PASSWORD
 
 Gunakan kata sandi unik minimal 12 karakter dan hapus variabel dari shell setelah setup. Perintah hanya membuat akun administrator apabila tabel pengguna masih kosong. Administrator kemudian dapat membuat akun dengan satu atau beberapa peran.
 
-Setelah instalasi, pastikan `CI_ENV=production`, `COLABORA_ENCRYPTION_KEY` tersedia, HTTPS aktif, dan endpoint migrasi hanya digunakan melalui CLI. Kamera dan geolokasi browser hanya bekerja pada HTTPS atau origin localhost. Jika TLS dihentikan di reverse proxy, konfigurasikan web server agar PHP mengenali koneksi sebagai HTTPS; jangan mempercayai header forwarding yang dapat dikirim langsung oleh klien. Jangan menampilkan error PHP/database kepada pengguna.
+Setelah instalasi, pastikan `CI_ENV=production`, `COLABORA_ENCRYPTION_KEY` tersedia, dan HTTPS aktif. Kamera dan geolokasi browser hanya bekerja pada HTTPS atau origin localhost. Jika TLS dihentikan di reverse proxy, konfigurasikan web server agar PHP mengenali koneksi sebagai HTTPS; jangan mempercayai header forwarding yang dapat dikirim langsung oleh klien. Jangan menampilkan error PHP/database kepada pengguna.
 
 ## Pengaturan dan absensi
 
-Administrator dapat mengisi profil perusahaan dan mengunggah logo PNG/JPEG maksimal 1 MB; versi sebelumnya tetap disimpan sebagai BLOB. Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi data tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai. Setelah memperbarui aplikasi, jalankan `php index.php migrate latest` sebelum membuka pengaturan.
+Administrator dapat mengisi profil perusahaan dan mengunggah logo PNG/JPEG maksimal 1 MB; versi sebelumnya tetap disimpan sebagai BLOB. Pengaturan zona waktu perusahaan menyediakan WIB (default), WITA, dan WIT. Foto serta koordinat absensi dienkripsi sebelum disimpan sebagai BLOB di database. Backup database standar turut berisi data tersebut dan tetap diperlukan; fitur backup database dan optimasinya direncanakan setelah seluruh MVP selesai. Terapkan SQL profil perusahaan sebelum membuka pengaturan.
 
 ## Catatan integrasi
 
